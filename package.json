@@ -1,0 +1,12 @@
+{
+  "name": "selen-heart",
+  "version": "0.2.0-dev",
+  "private": true,
+  "description": "Selen 的心 v0.2 离线开发版",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 --test-reporter=spec \"v02/*.test.mjs\""
+  }
+}

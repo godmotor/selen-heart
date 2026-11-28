@@ -1,0 +1,17 @@
+.DS_Store
+.env
+.env.*
+node_modules/
+__pycache__/
+*.py[cod]
+*.key
+*.pem
+*.p12
+*.jsonl
+*.sqlite*
+*.db*
+*.log
+*.xlsx
+cases.json
+results.json
+coverage/

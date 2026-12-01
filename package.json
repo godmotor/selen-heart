@@ -1,8 +1,8 @@
 {
   "name": "selen-heart",
-  "version": "0.2.0-dev",
+  "version": "0.3.0-dev",
   "private": true,
-  "description": "Selen 的心 v0.2 离线开发版",
+  "description": "Selen 的心 v0.3dev 离线开发版",
   "engines": {
     "node": ">=26"
   },

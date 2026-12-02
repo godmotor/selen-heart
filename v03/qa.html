@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Selen 的心 v0.3dev · 逐题 QA</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1018;--panel:#141b26;--line:#263244;--text:#e8eef7;--muted:#91a0b5;--accent:#7dd3fc;--green:#86efac;--red:#fca5a5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#102438 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:1500px;margin:0 auto;padding:28px 26px 56px}header{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px}h1{font-size:26px;margin:0 0 4px;letter-spacing:-.03em}.eyebrow{color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.14em}.sub,.meta{color:var(--muted)}.meta{font:12px ui-monospace,monospace;text-align:right}.summary{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:10px;margin:20px 0}.tile,.notice{border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#151e2b,#10151e);padding:13px 15px}.tile b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.tile span{font-size:12px;color:var(--muted)}.tile.pass b{color:var(--green)}.tile.fail b{color:var(--red)}.notice{margin:12px 0 18px;color:#bfd0e5}.notice strong{color:#fff}.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:18px 0 8px}.toolbar input{width:min(430px,100%);background:#101722;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px 12px;outline:none}.toolbar input:focus{border-color:var(--accent)}.toolbar label{font-size:12px;color:var(--muted)}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:1160px;background:#10151e}thead{position:sticky;top:0;z-index:1}th{background:#182130;color:#a8bad0;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.09em;padding:11px 12px;border-bottom:1px solid var(--line)}td{padding:12px;border-bottom:1px solid #202b3b;vertical-align:top}tbody tr:hover{background:#141d29}td:first-child{width:90px}td:nth-child(2){width:250px}td:nth-child(3),td:nth-child(4){width:280px}td:nth-child(5){width:76px}td:nth-child(6){min-width:180px}.status{display:inline-block;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:700}.status.ok{color:var(--green);background:#12331f}.status.bad{color:var(--red);background:#3c1c21}small{display:block;color:var(--muted);margin-top:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0 0;color:#ced9e7;font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}code{color:#b9e7ff;font:12px ui-monospace,monospace}.evidence{color:var(--muted);font:11px/1.5 ui-monospace,monospace}.footer{margin-top:14px;color:var(--muted);font-size:12px}.hidden{display:none}@media(max-width:900px){.wrap{padding:18px 12px 40px}header{display:block}.meta{text-align:left;margin-top:10px}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{align-items:stretch;flex-direction:column}.toolbar label{display:block}.toolbar input{display:block;width:100%;margin-top:5px}.table-wrap{overflow:visible;border:0}table{min-width:0;border-collapse:separate;border-spacing:0;background:transparent}thead{display:none}tbody{display:grid;gap:12px}tbody tr{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#10151e}tbody td{display:block;width:auto!important;min-width:0!important;border-bottom:1px solid #202b3b}tbody td::before{content:attr(data-label);display:block;color:#a8bad0;font-size:11px;font-weight:700;letter-spacing:.04em;margin-bottom:4px}tbody td:last-child{border-bottom:0}tbody td pre{max-height:320px;overflow:auto}}
+</style></head><body><main class="wrap">
+<header><div><div class="eyebrow">offline · v03dev</div><h1>Selen 的心 · 逐题 QA</h1><div class="sub">算子 × 具身感受 × 逐句教学闭环</div></div><div class="meta">生成时间 2026-12-01T17:10:00.304Z<br>命令：npm run qa:v03</div></header>
+<section class="summary"><div class="tile"><b>96</b><span>QA 行（场景 + 单测）</span></div><div class="tile pass"><b>96</b><span>通过</span></div><div class="tile fail"><b>0</b><span>失败</span></div><div class="tile"><b>75/75</b><span>Node v03 单元测试</span></div></section>
+<div class="notice"><strong>范围说明：</strong>QA 使用本地确定性 fixture，无网络、无外部教师/模型。通过只证明这些模块与契约案例的行为；不证明开放中文 NLP 准确率、线上接线或长期存储服务。逐句测试里的 teacher 是注入的 fixture，不是模型实测。</div>
+<div class="toolbar"><label>逐项筛选：<input id="filter" type="search" placeholder="输入算子、defer、三段论、标签或用例名"></label><label>展示 96 行；筛选不改变本次测量结果。</label></div>
+<div class="table-wrap"><table><thead><tr><th>ID / 层</th><th>题目与输入</th><th>预期</th><th>实际（本次运行）</th><th>判定</th><th>证据</th></tr></thead><tbody><tr data-search="op-01 算子 算子注册表固定为八个原语 读取 native_operator_ids [
+  &quot;alike&quot;,
+  &quot;same&quot;,
+  &quot;amount&quot;,
+  &quot;order&quot;,
+  &quot;together_replace&quot;,
+  &quot;relate&quot;,
+  &quot;space&quot;,
+  &quot;good&quot;
+] [
+  &quot;alike&quot;,
+  &quot;same&quot;,
+  &quot;amount&quot;,
+  &quot;order&quot;,
+  &quot;together_replace&quot;,
+  &quot;relate&quot;,
+  &quot;space&quot;,
+  &quot;good&quot;
+] v03/operators.mjs + v03/operators.test.mjs">
+    <td data-label="ID / 层"><code>OP-01</code><small>算子</small></td>
+    <td data-label="题目与输入"><strong>算子注册表固定为八个原语</strong><pre>读取 NATIVE_OPERATOR_IDS</pre></td>
+    <td data-label="预期"><pre>[
+  &quot;alike&quot;,
+  &quot;same&quot;,
+  &quot;amount&quot;,
+  &quot;order&quot;,
+  &quot;together_replace&quot;,
+  &quot;relate&quot;,
+  &quot;space&quot;,
+  &quot;good&quot;
+]</pre></td>
+    <td data-label="实际（本次运行）"><pre>[
+  &quot;alike&quot;,
+  &quot;same&quot;,
+  &quot;amount&quot;,
+  &quot;order&quot;,
+  &quot;together_replace&quot;,
+  &quot;relate&quot;,
+  &quot;space&quot;,
+  &quot;good&quot;
+]</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/operators.mjs + v03/operators.test.mjs</td>
+  </tr>
+<tr data-search="op-02 算子 相似度不替代身份判断 alike(&#39;区块链&#39;,&#39;区块链&#39;)；same(&#39;term:tea&#39;,&#39;term:money&#39;) {
+  &quot;similarity&quot;: 1,
+  &quot;same_identity&quot;: false
+} {
+  &quot;similarity&quot;: 1,
+  &quot;same_identity&quot;: false
+} v03/operators.mjs + v03/operators.test.mjs">
+    <td data-label="ID / 层"><code>OP-02</code><small>算子</small></td>
+    <td data-label="题目与输入"><strong>相似度不替代身份判断</strong><pre>alike(&#39;区块链&#39;,&#39;区块链&#39;)；same(&#39;term:tea&#39;,&#39;term:money&#39;)</pre></td>
+    <td data-label="预期"><pre>{
+  &quot;similarity&quot;: 1,
+  &quot;same_identity&quot;: false
+}</pre></td>
+    <td data-label="实际（本次运行）"><pre>{
+  &quot;similarity&quot;: 1,
+  &quot;same_identity&quot;: false
+}</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/operators.mjs + v03/operators.test.mjs</td>
+  </tr>
+<tr data-search="op-03 算子 数量按 unicode 码点计数 amount(&#39;元宇宙&#39;) 3 3 v03/operators.mjs + v03/operators.test.mjs">
+    <td data-label="ID / 层"><code>OP-03</code><small>算子</small></td>
+    <td data-label="题目与输入"><strong>数量按 Unicode 码点计数</strong><pre>amount(&#39;元宇宙&#39;)</pre></td>
+    <td data-label="预期"><pre>3</pre></td>
+    <td data-label="实际（本次运行）"><pre>3</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/operators.mjs + v03/operators.test.mjs</td>
+  </tr>
+<tr data-search="op-04 算子 先后比较时间戳，不把缺失时间猜成顺序 order({at:10},{at:20})；order({}, {at:20}) {
+  &quot;known&quot;: -1,
+  &quot;missing&quot;: null
+} {
+  &quot;known&quot;: -1,
+  &quot;missing&quot;: null
+} v03/operators.mjs + v03/operators.test.mjs">
+    <td data-label="ID / 层"><code>OP-04</code><small>算子</small></td>
+    <td data-label="题目与输入"><strong>先后比较时间戳，不把缺失时间猜成顺序</strong><pre>order({at:10},{at:20})；order({}, {at:20})</pre></td>
+    <td data-label="预期"><pre>{
+  &quot;known&quot;: -1,
+  &quot;missing&quot;: null
+}</pre></td>
+    <td data-label="实际（本次运行）"><pre>{
+  &quot;known&quot;: -1,
+  &quot;missing&quot;: null
+}</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/operators.mjs + v03/operators.test.mjs</td>
+  </tr>
+<tr data-search="op-05 算子 一起替换家族分开计算共现与身份替换 [&#39;甲&#39;,&#39;乙&#39;,&#39;甲&#39;]；统计甲乙共现并按身份把甲换成丙 {
+  &quot;cooccurrence_pairs&quot;: 2,
+  &quot;replaced&quot;: [
+    &quot;丙&quot;,
+    &quot;乙&quot;,
+    &quot;丙&quot;
+  ]
+} {
+  &quot;cooccurrence_pairs&quot;: 2,
+  &quot;replaced&quot;: [
+    &quot;丙&quot;,
+    &quot;乙&quot;,
+    &quot;丙&quot;
+  ]
+} v03/operators.mjs + v03/operators.test.mjs">
+    <td data-label="ID / 层"><code>OP-05</code><small>算子</small></td>
+    <td data-label="题目与输入"><strong>一起替换家族分开计算共现与身份替换</strong><pre>[&#39;甲&#39;,&#39;乙&#39;,&#39;甲&#39;]；统计甲乙共现并按身份把甲换成丙</pre></td>
+    <td data-label="预期"><pre>{
+  &quot;cooccurrence_pairs&quot;: 2,
+  &quot;replaced&quot;: [
+    &quot;丙&quot;,
+    &quot;乙&quot;,
+    &quot;丙&quot;
+  ]
+}</pre></td>
+    <td data-label="实际（本次运行）"><pre>{
+  &quot;cooccurrence_pairs&quot;: 2,
+  &quot;replaced&quot;: [
+    &quot;丙&quot;,
+    &quot;乙&quot;,
+    &quot;丙&quot;
+  ]
+}</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/operators.mjs + v03/operators.test.mjs</td>
+  </tr>
+<tr data-search="op-06 算子 关系算子只造带类型的边，不批准事实 relate(&#39;term:tea&#39;,&#39;term:drink&#39;,&#39;is_a&#39;,1) {
+  &quot;a&quot;: &quot;term:tea&quot;,
+  &quot;b&quot;: &quot;term:drink&quot;,
+  &quot;kind&quot;: &quot;is_a&quot;,
+  &quot;w&quot;: 1
+} {
+  &quot;a&quot;: &quot;term:tea&quot;,
+  &quot;b&quot;: &quot;term:drink&quot;,
+  &quot;kind&quot;: &quot;is_a&quot;,
+  &quot;w&quot;: 1
+} v03/operators.mjs + v03/operators.test.mjs">
+    <td data-label="ID / 层"><code>OP-06</code><small>算子</small></td>
+    <td data-label="题目与输入"><strong>关系算子只造带类型的边，不批准事实</strong><pre>relate(&#39;term:tea&#39;,&#39;term:drink&#39;,&#39;is_a&#39;,1)</pre></td>
+    <td data-label="预期"><pre>{
+  &quot;a&quot;: &quot;term:tea&quot;,
+  &quot;b&quot;: &quot;term:drink&quot;,
+  &quot;kind&quot;: &quot;is_a&quot;,
+  &quot;w&quot;: 1
+}</pre></td>
+    <td data-label="实际（本次运行）"><pre>{
+  &quot;a&quot;: &quot;term:tea&quot;,
+  &quot;b&quot;: &quot;term:drink&quot;,
+  &quot;kind&quot;: &quot;is_a&quot;,
+  &quot;w&quot;: 1
+}</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/operators.mjs + v03/operators.test.mjs</td>
+  </tr>
+<tr data-search="op-07 算子 空间算子返回距离与近度 space([0,0],[3,4]) {
+  &quot;dist&quot;: 5,
+  &quot;near&quot;: 0.16666666666666666
+} {
+  &quot;dist&quot;: 5,
+  &quot;near&quot;: 0.16666666666666666
+} v03/operators.mjs + v03/operators.test.mjs">
+    <td data-label="ID / 层"><code>OP-07</code><small>算子</small></td>
+    <td data-label="题目与输入"><strong>空间算子返回距离与近度</strong><pre>space([0,0],[3,4])</pre></td>
+    <td data-label="预期"><pre>{
+  &quot;dist&quot;: 5,
+  &quot;near&quot;: 0.16666666666666666
+}</pre></td>
+    <td data-label="实际（本次运行）"><pre>{
+  &quot;dist&quot;: 5,
+  &quot;near&quot;: 0.16666666666666666
+}</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/operators.mjs + v03/operators.test.mjs</td>
+  </tr>
+<tr data-search="op-08 算子 好坏只从显式数值或正负计数读取 good({pos:3,neg:1}) 0.5 0.5 v03/operators.mjs + v03/operators.test.mjs">
+    <td data-label="ID / 层"><code>OP-08</code><small>算子</small></td>
+    <td data-label="题目与输入"><strong>好坏只从显式数值或正负计数读取</strong><pre>good({pos:3,neg:1})</pre></td>
+    <td data-label="预期"><pre>0.5</pre></td>
+    <td data-label="实际（本次运行）"><pre>0.5</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/operators.mjs + v03/operators.test.mjs</td>
+  </tr>
+<tr data-search="fe-01 具身感受 冷启动不伪造身体读数或感受 createfeelingstate({at_ms:1000}) {
+  &quot;native_labels&quot;: 9,
+  &quot;unresolved_labels&quot;: 9,
+  &quot;unavailable_body_fields&quot;: 6,
+  &quot;valence&quot;: 0
+} {
+  &quot;native_labels&quot;: 9,
+  &quot;unresolved_labels&quot;: 9,
+  &quot;unavailable_body_fields&quot;: 6,
+  &quot;valence&quot;: 0
+} v03/feelings.mjs + v03/feelings.test.mjs">
+    <td data-label="ID / 层"><code>FE-01</code><small>具身感受</small></td>
+    <td data-label="题目与输入"><strong>冷启动不伪造身体读数或感受</strong><pre>createFeelingState({at_ms:1000})</pre></td>
+    <td data-label="预期"><pre>{
+  &quot;native_labels&quot;: 9,
+  &quot;unresolved_labels&quot;: 9,
+  &quot;unavailable_body_fields&quot;: 6,
+  &quot;valence&quot;: 0
+}</pre></td>
+    <td data-label="实际（本次运行）"><pre>{
+  &quot;native_labels&quot;: 9,
+  &quot;unresolved_labels&quot;: 9,
+  &quot;unavailable_body_fields&quot;: 6,
+  &quot;valence&quot;: 0
+}</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.mjs + v03/feelings.test.mjs</td>
+  </tr>
+<tr data-search="fe-02 具身感受 有效零值与分类睡眠阶段保持原样 arousal=0；sleep_stage=n2 {
+  &quot;arousal&quot;: {
+    &quot;status&quot;: &quot;available&quot;,
+    &quot;value&quot;: 0,
+    &quot;source_ref&quot;: &quot;sensor:arousal&quot;
+  },
+  &quot;sleep_stage&quot;: {
+    &quot;status&quot;: &quot;available&quot;,
+    &quot;value&quot;: &quot;n2&quot;,
+    &quot;source_ref&quot;: &quot;sensor:sleep-stage&quot;
+  }
+} {
+  &quot;arousal&quot;: {
+    &quot;value&quot;: 0,
+    &quot;source_ref&quot;: &quot;sensor:arousal&quot;,
+    &quot;status&quot;: &quot;available&quot;
+  },
+  &quot;sleep_stage&quot;: {
+    &quot;value&quot;: &quot;n2&quot;,
+    &quot;source_ref&quot;: &quot;sensor:sleep-stage&quot;,
+    &quot;status&quot;: &quot;available&quot;
+  }
+} v03/feelings.mjs + v03/feelings.test.mjs">
+    <td data-label="ID / 层"><code>FE-02</code><small>具身感受</small></td>
+    <td data-label="题目与输入"><strong>有效零值与分类睡眠阶段保持原样</strong><pre>arousal=0；sleep_stage=N2</pre></td>
+    <td data-label="预期"><pre>{
+  &quot;arousal&quot;: {
+    &quot;status&quot;: &quot;available&quot;,
+    &quot;value&quot;: 0,
+    &quot;source_ref&quot;: &quot;sensor:arousal&quot;
+  },
+  &quot;sleep_stage&quot;: {
+    &quot;status&quot;: &quot;available&quot;,
+    &quot;value&quot;: &quot;N2&quot;,
+    &quot;source_ref&quot;: &quot;sensor:sleep-stage&quot;
+  }
+}</pre></td>
+    <td data-label="实际（本次运行）"><pre>{
+  &quot;arousal&quot;: {
+    &quot;value&quot;: 0,
+    &quot;source_ref&quot;: &quot;sensor:arousal&quot;,
+    &quot;status&quot;: &quot;available&quot;
+  },
+  &quot;sleep_stage&quot;: {
+    &quot;value&quot;: &quot;N2&quot;,
+    &quot;source_ref&quot;: &quot;sensor:sleep-stage&quot;,
+    &quot;status&quot;: &quot;available&quot;
+  }
+}</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.mjs + v03/feelings.test.mjs</td>
+  </tr>
+<tr data-search="fe-03 具身感受 清醒一小时按契约公式更新睡眠压力 初值0.5；清醒1小时；s′=1−(1−s)×2^(−h/16) {
+  &quot;formula&quot;: &quot;1 - (1 - 0.5) * 2^(-1/16)&quot;,
+  &quot;value&quot;: 0.5211983596507131
+} {
+  &quot;formula&quot;: &quot;1 - (1 - 0.5) * 2^(-1/16)&quot;,
+  &quot;value&quot;: 0.5211983596507131
+} v03/feelings.mjs + v03/feelings.test.mjs">
+    <td data-label="ID / 层"><code>FE-03</code><small>具身感受</small></td>
+    <td data-label="题目与输入"><strong>清醒一小时按契约公式更新睡眠压力</strong><pre>初值0.5；清醒1小时；S′=1−(1−S)×2^(−h/16)</pre></td>
+    <td data-label="预期"><pre>{
+  &quot;formula&quot;: &quot;1 - (1 - 0.5) * 2^(-1/16)&quot;,
+  &quot;value&quot;: 0.5211983596507131
+}</pre></td>
+    <td data-label="实际（本次运行）"><pre>{
+  &quot;formula&quot;: &quot;1 - (1 - 0.5) * 2^(-1/16)&quot;,
+  &quot;value&quot;: 0.5211983596507131
+}</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.mjs + v03/feelings.test.mjs</td>
+  </tr>
+<tr data-search="fe-04 具身感受 有来源的情绪事件只应用一次并按半衰期回中性 效价−0.6；10分钟；一次+0.2事件；重复提交同事件 {
+  &quot;after_first&quot;: -0.1,
+  &quot;after_duplicate&quot;: -0.1,
+  &quot;seen_event_count&quot;: 1
+} {
+  &quot;after_first&quot;: -0.09999999999999998,
+  &quot;after_duplicate&quot;: -0.09999999999999998,
+  &quot;seen_event_count&quot;: 1
+} v03/feelings.mjs + v03/feelings.test.mjs">
+    <td data-label="ID / 层"><code>FE-04</code><small>具身感受</small></td>
+    <td data-label="题目与输入"><strong>有来源的情绪事件只应用一次并按半衰期回中性</strong><pre>效价−0.6；10分钟；一次+0.2事件；重复提交同事件</pre></td>
+    <td data-label="预期"><pre>{
+  &quot;after_first&quot;: -0.1,
+  &quot;after_duplicate&quot;: -0.1,
+  &quot;seen_event_count&quot;: 1
+}</pre></td>
+    <td data-label="实际（本次运行）"><pre>{
+  &quot;after_first&quot;: -0.09999999999999998,
+  &quot;after_duplicate&quot;: -0.09999999999999998,
+  &quot;seen_event_count&quot;: 1
+}</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.mjs + v03/feelings.test.mjs</td>
+  </tr>
+<tr data-search="fe-05 具身感受 感受状态可精确导出并恢复 novelty事件后 json export/import true true v03/feelings.mjs + v03/feelings.test.mjs">
+    <td data-label="ID / 层"><code>FE-05</code><small>具身感受</small></td>
+    <td data-label="题目与输入"><strong>感受状态可精确导出并恢复</strong><pre>novelty事件后 JSON export/import</pre></td>
+    <td data-label="预期"><pre>true</pre></td>
+    <td data-label="实际（本次运行）"><pre>true</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.mjs + v03/feelings.test.mjs</td>
+  </tr>
+<tr data-search="te-01 逐句教学 注意词表与回答语料从空集开始 createteachingstate() {
+  &quot;attention_terms&quot;: 0,
+  &quot;answer_examples&quot;: 0,
+  &quot;observed_forms&quot;: 0,
+  &quot;approved_edges&quot;: 0,
+  &quot;language_priors&quot;: [
+    &quot;我&quot;
+  ]
+} {
+  &quot;attention_terms&quot;: 0,
+  &quot;answer_examples&quot;: 0,
+  &quot;observed_forms&quot;: 0,
+  &quot;approved_edges&quot;: 0,
+  &quot;language_priors&quot;: [
+    &quot;我&quot;
+  ]
+} v03/teaching.mjs + v03/teaching.test.mjs">
+    <td data-label="ID / 层"><code>TE-01</code><small>逐句教学</small></td>
+    <td data-label="题目与输入"><strong>注意词表与回答语料从空集开始</strong><pre>createTeachingState()</pre></td>
+    <td data-label="预期"><pre>{
+  &quot;attention_terms&quot;: 0,
+  &quot;answer_examples&quot;: 0,
+  &quot;observed_forms&quot;: 0,
+  &quot;approved_edges&quot;: 0,
+  &quot;language_priors&quot;: [
+    &quot;我&quot;
+  ]
+}</pre></td>
+    <td data-label="实际（本次运行）"><pre>{
+  &quot;attention_terms&quot;: 0,
+  &quot;answer_examples&quot;: 0,
+  &quot;observed_forms&quot;: 0,
+  &quot;approved_edges&quot;: 0,
+  &quot;language_priors&quot;: [
+    &quot;我&quot;
+  ]
+}</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.mjs + v03/teaching.test.mjs</td>
+  </tr>
+<tr data-search="te-02 逐句教学 结构错误最多触发一次受限重生成 首答缺结构；第二答给出合格的结构化关系分析；teacher=deterministic fixture {
+  &quot;calls&quot;: 2,
+  &quot;attempts&quot;: 2,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;candidate_count&quot;: 1
+} {
+  &quot;calls&quot;: 2,
+  &quot;attempts&quot;: 2,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;candidate_count&quot;: 1
+} v03/teaching.mjs + v03/teaching.test.mjs">
+    <td data-label="ID / 层"><code>TE-02</code><small>逐句教学</small></td>
+    <td data-label="题目与输入"><strong>结构错误最多触发一次受限重生成</strong><pre>首答缺结构；第二答给出合格的结构化关系分析；teacher=deterministic fixture</pre></td>
+    <td data-label="预期"><pre>{
+  &quot;calls&quot;: 2,
+  &quot;attempts&quot;: 2,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;candidate_count&quot;: 1
+}</pre></td>
+    <td data-label="实际（本次运行）"><pre>{
+  &quot;calls&quot;: 2,
+  &quot;attempts&quot;: 2,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;candidate_count&quot;: 1
+}</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.mjs + v03/teaching.test.mjs</td>
+  </tr>
+<tr data-search="te-03 逐句教学 缺失前提的三段论保持 unresolved 且不产候选 老师声称由缺失的两条边推出关系；teacher=deterministic fixture {
+  &quot;status&quot;: &quot;rejected&quot;,
+  &quot;candidate_count&quot;: 0,
+  &quot;proof_blocked&quot;: true
+} {
+  &quot;status&quot;: &quot;rejected&quot;,
+  &quot;candidate_count&quot;: 0,
+  &quot;proof_blocked&quot;: true
+} v03/teaching.mjs + v03/teaching.test.mjs">
+    <td data-label="ID / 层"><code>TE-03</code><small>逐句教学</small></td>
+    <td data-label="题目与输入"><strong>缺失前提的三段论保持 unresolved 且不产候选</strong><pre>老师声称由缺失的两条边推出关系；teacher=deterministic fixture</pre></td>
+    <td data-label="预期"><pre>{
+  &quot;status&quot;: &quot;rejected&quot;,
+  &quot;candidate_count&quot;: 0,
+  &quot;proof_blocked&quot;: true
+}</pre></td>
+    <td data-label="实际（本次运行）"><pre>{
+  &quot;status&quot;: &quot;rejected&quot;,
+  &quot;candidate_count&quot;: 0,
+  &quot;proof_blocked&quot;: true
+}</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.mjs + v03/teaching.test.mjs</td>
+  </tr>
+<tr data-search="te-04 逐句教学 有效证明不能支撑不匹配的关系结论 已批准 tea→drink→liquid；老师同时声称 tea→money；teacher=deterministic fixture {
+  &quot;status&quot;: &quot;rejected&quot;,
+  &quot;candidate_count&quot;: 0,
+  &quot;mismatch_blocked&quot;: true
+} {
+  &quot;status&quot;: &quot;rejected&quot;,
+  &quot;candidate_count&quot;: 0,
+  &quot;mismatch_blocked&quot;: true
+} v03/teaching.mjs + v03/teaching.test.mjs">
+    <td data-label="ID / 层"><code>TE-04</code><small>逐句教学</small></td>
+    <td data-label="题目与输入"><strong>有效证明不能支撑不匹配的关系结论</strong><pre>已批准 tea→drink→liquid；老师同时声称 tea→money；teacher=deterministic fixture</pre></td>
+    <td data-label="预期"><pre>{
+  &quot;status&quot;: &quot;rejected&quot;,
+  &quot;candidate_count&quot;: 0,
+  &quot;mismatch_blocked&quot;: true
+}</pre></td>
+    <td data-label="实际（本次运行）"><pre>{
+  &quot;status&quot;: &quot;rejected&quot;,
+  &quot;candidate_count&quot;: 0,
+  &quot;mismatch_blocked&quot;: true
+}</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.mjs + v03/teaching.test.mjs</td>
+  </tr>
+<tr data-search="te-05 逐句教学 推导候选与批准边都保留前提与证据链 tea→drink 与 drink→liquid；对齐 same middle id 后推导 tea→liquid {
+  &quot;premises&quot;: [
+    &quot;edge:tea-drink&quot;,
+    &quot;edge:drink-liquid&quot;
+  ],
+  &quot;evidence_refs&quot;: [
+    &quot;span:tea&quot;,
+    &quot;span:drink&quot;
+  ],
+  &quot;approved_relation&quot;: [
+    &quot;term:tea&quot;,
+    &quot;term:liquid&quot;,
+    &quot;is_a&quot;
+  ]
+} {
+  &quot;premises&quot;: [
+    &quot;edge:tea-drink&quot;,
+    &quot;edge:drink-liquid&quot;
+  ],
+  &quot;evidence_refs&quot;: [
+    &quot;span:tea&quot;,
+    &quot;span:drink&quot;
+  ],
+  &quot;approved_relation&quot;: [
+    &quot;term:tea&quot;,
+    &quot;term:liquid&quot;,
+    &quot;is_a&quot;
+  ]
+} v03/teaching.mjs + v03/teaching.test.mjs">
+    <td data-label="ID / 层"><code>TE-05</code><small>逐句教学</small></td>
+    <td data-label="题目与输入"><strong>推导候选与批准边都保留前提与证据链</strong><pre>tea→drink 与 drink→liquid；对齐 same middle ID 后推导 tea→liquid</pre></td>
+    <td data-label="预期"><pre>{
+  &quot;premises&quot;: [
+    &quot;edge:tea-drink&quot;,
+    &quot;edge:drink-liquid&quot;
+  ],
+  &quot;evidence_refs&quot;: [
+    &quot;span:tea&quot;,
+    &quot;span:drink&quot;
+  ],
+  &quot;approved_relation&quot;: [
+    &quot;term:tea&quot;,
+    &quot;term:liquid&quot;,
+    &quot;is_a&quot;
+  ]
+}</pre></td>
+    <td data-label="实际（本次运行）"><pre>{
+  &quot;premises&quot;: [
+    &quot;edge:tea-drink&quot;,
+    &quot;edge:drink-liquid&quot;
+  ],
+  &quot;evidence_refs&quot;: [
+    &quot;span:tea&quot;,
+    &quot;span:drink&quot;
+  ],
+  &quot;approved_relation&quot;: [
+    &quot;term:tea&quot;,
+    &quot;term:liquid&quot;,
+    &quot;is_a&quot;
+  ]
+}</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.mjs + v03/teaching.test.mjs</td>
+  </tr>
+<tr data-search="te-06 逐句教学 defer 每次只走一跳；批准完整路径后桥接词不自动入词表 用户句子：元宇宙→区块链；下一跳：区块链→茶；茶已在同域已批准图；teacher=deterministic fixture {
+  &quot;defer_status&quot;: &quot;ready_for_approval&quot;,
+  &quot;hop_count&quot;: 2,
+  &quot;terms_before_final_approval&quot;: [],
+  &quot;terms_after&quot;: [
+    &quot;term:metaverse&quot;,
+    &quot;term:tea&quot;
+  ],
+  &quot;bridge_added&quot;: false,
+  &quot;answer_examples&quot;: 0
+} {
+  &quot;defer_status&quot;: &quot;ready_for_approval&quot;,
+  &quot;hop_count&quot;: 2,
+  &quot;terms_before_final_approval&quot;: [],
+  &quot;terms_after&quot;: [
+    &quot;term:metaverse&quot;,
+    &quot;term:tea&quot;
+  ],
+  &quot;bridge_added&quot;: false,
+  &quot;answer_examples&quot;: 0
+} v03/teaching.mjs + v03/teaching.test.mjs">
+    <td data-label="ID / 层"><code>TE-06</code><small>逐句教学</small></td>
+    <td data-label="题目与输入"><strong>defer 每次只走一跳；批准完整路径后桥接词不自动入词表</strong><pre>用户句子：元宇宙→区块链；下一跳：区块链→茶；茶已在同域已批准图；teacher=deterministic fixture</pre></td>
+    <td data-label="预期"><pre>{
+  &quot;defer_status&quot;: &quot;ready_for_approval&quot;,
+  &quot;hop_count&quot;: 2,
+  &quot;terms_before_final_approval&quot;: [],
+  &quot;terms_after&quot;: [
+    &quot;term:metaverse&quot;,
+    &quot;term:tea&quot;
+  ],
+  &quot;bridge_added&quot;: false,
+  &quot;answer_examples&quot;: 0
+}</pre></td>
+    <td data-label="实际（本次运行）"><pre>{
+  &quot;defer_status&quot;: &quot;ready_for_approval&quot;,
+  &quot;hop_count&quot;: 2,
+  &quot;terms_before_final_approval&quot;: [],
+  &quot;terms_after&quot;: [
+    &quot;term:metaverse&quot;,
+    &quot;term:tea&quot;
+  ],
+  &quot;bridge_added&quot;: false,
+  &quot;answer_examples&quot;: 0
+}</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.mjs + v03/teaching.test.mjs</td>
+  </tr>
+<tr data-search="te-07 逐句教学 逐句学习状态经 json 导出导入可精确恢复 已批准关系图及词表状态 json export/import true true v03/teaching.mjs + v03/teaching.test.mjs">
+    <td data-label="ID / 层"><code>TE-07</code><small>逐句教学</small></td>
+    <td data-label="题目与输入"><strong>逐句学习状态经 JSON 导出导入可精确恢复</strong><pre>已批准关系图及词表状态 JSON export/import</pre></td>
+    <td data-label="预期"><pre>true</pre></td>
+    <td data-label="实际（本次运行）"><pre>true</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.mjs + v03/teaching.test.mjs</td>
+  </tr>
+<tr data-search="ut-01 单元测试 cold start has exactly nine labels and no fabricated body measurements 运行场景：cold start has exactly nine labels and no fabricated body measurements 该用例全部断言通过 pass v03/feelings.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-01</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>cold start has exactly nine labels and no fabricated body measurements</strong><pre>运行场景：cold start has exactly nine labels and no fabricated body measurements</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-02 单元测试 body readings preserve valid zero and categorical stage without coercion 运行场景：body readings preserve valid zero and categorical stage without coercion 该用例全部断言通过 pass v03/feelings.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-02</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>body readings preserve valid zero and categorical stage without coercion</strong><pre>运行场景：body readings preserve valid zero and categorical stage without coercion</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-03 单元测试 awake and sleep pressure follow the authored half-life updates 运行场景：awake and sleep pressure follow the authored half-life updates 该用例全部断言通过 pass v03/feelings.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-03</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>awake and sleep pressure follow the authored half-life updates</strong><pre>运行场景：awake and sleep pressure follow the authored half-life updates</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-04 单元测试 mood decays toward neutral and a sourced event applies at most once 运行场景：mood decays toward neutral and a sourced event applies at most once 该用例全部断言通过 pass v03/feelings.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-04</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>mood decays toward neutral and a sourced event applies at most once</strong><pre>运行场景：mood decays toward neutral and a sourced event applies at most once</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-05 单元测试 unsourced and ambiguous valuation events do not change mood 运行场景：unsourced and ambiguous valuation events do not change mood 该用例全部断言通过 pass v03/feelings.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-05</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>unsourced and ambiguous valuation events do not change mood</strong><pre>运行场景：unsourced and ambiguous valuation events do not change mood</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-06 单元测试 surprise is an observed readout, not a danger verdict 运行场景：surprise is an observed readout, not a danger verdict 该用例全部断言通过 pass v03/feelings.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-06</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>surprise is an observed readout, not a danger verdict</strong><pre>运行场景：surprise is an observed readout, not a danger verdict</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-07 单元测试 only an evidenced relation conflict can produce discord 运行场景：only an evidenced relation conflict can produce discord 该用例全部断言通过 pass v03/feelings.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-07</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>only an evidenced relation conflict can produce discord</strong><pre>运行场景：only an evidenced relation conflict can produce discord</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-08 单元测试 a conflict requires a registered-rule verifier and matching scope 运行场景：a conflict requires a registered-rule verifier and matching scope 该用例全部断言通过 pass v03/feelings.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-08</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>a conflict requires a registered-rule verifier and matching scope</strong><pre>运行场景：a conflict requires a registered-rule verifier and matching scope</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-09 单元测试 logical coherence requires an evidenced adjudication and closed slots 运行场景：logical coherence requires an evidenced adjudication and closed slots 该用例全部断言通过 pass v03/feelings.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-09</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>logical coherence requires an evidenced adjudication and closed slots</strong><pre>运行场景：logical coherence requires an evidenced adjudication and closed slots</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-10 单元测试 pressure only passes through a fresh sourced body or scheduler reading 运行场景：pressure only passes through a fresh sourced body or scheduler reading 该用例全部断言通过 pass v03/feelings.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-10</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>pressure only passes through a fresh sourced body or scheduler reading</strong><pre>运行场景：pressure only passes through a fresh sourced body or scheduler reading</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-11 单元测试 sleep entry requires schedule, threshold, wake hold completion, and no pending turn 运行场景：sleep entry requires schedule, threshold, wake hold completion, and no pending turn 该用例全部断言通过 pass v03/feelings.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-11</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>sleep entry requires schedule, threshold, wake hold completion, and no pending turn</strong><pre>运行场景：sleep entry requires schedule, threshold, wake hold completion, and no pending turn</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-12 单元测试 explicit wake holds awake for sixty seconds and missing schedule never self-sleeps 运行场景：explicit wake holds awake for sixty seconds and missing schedule never self-sleeps 该用例全部断言通过 pass v03/feelings.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-12</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>explicit wake holds awake for sixty seconds and missing schedule never self-sleeps</strong><pre>运行场景：explicit wake holds awake for sixty seconds and missing schedule never self-sleeps</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-13 单元测试 freshness states remain distinct and only this beat observations are exposed 运行场景：freshness states remain distinct and only this beat observations are exposed 该用例全部断言通过 pass v03/feelings.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-13</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>freshness states remain distinct and only this beat observations are exposed</strong><pre>运行场景：freshness states remain distinct and only this beat observations are exposed</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-14 单元测试 fresh categorical sleep stage drives sleep-pressure updates without coercion 运行场景：fresh categorical sleep stage drives sleep-pressure updates without coercion 该用例全部断言通过 pass v03/feelings.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-14</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>fresh categorical sleep stage drives sleep-pressure updates without coercion</strong><pre>运行场景：fresh categorical sleep stage drives sleep-pressure updates without coercion</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-15 单元测试 repeated stale sleep-pressure samples do not reset elapsed model updates 运行场景：repeated stale sleep-pressure samples do not reset elapsed model updates 该用例全部断言通过 pass v03/feelings.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-15</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>repeated stale sleep-pressure samples do not reset elapsed model updates</strong><pre>运行场景：repeated stale sleep-pressure samples do not reset elapsed model updates</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-16 单元测试 state export/import preserves exact deterministic state 运行场景：state export/import preserves exact deterministic state 该用例全部断言通过 pass v03/feelings.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-16</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>state export/import preserves exact deterministic state</strong><pre>运行场景：state export/import preserves exact deterministic state</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/feelings.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-17 单元测试 the primitive vocabulary is exactly eight, with together/replace as one family 运行场景：the primitive vocabulary is exactly eight, with together/replace as one family 该用例全部断言通过 pass v03/operators.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-17</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>the primitive vocabulary is exactly eight, with together/replace as one family</strong><pre>运行场景：the primitive vocabulary is exactly eight, with together/replace as one family</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/operators.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-18 单元测试 alike measures resemblance without asserting identity 运行场景：alike measures resemblance without asserting identity 该用例全部断言通过 pass v03/operators.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-18</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>alike measures resemblance without asserting identity</strong><pre>运行场景：alike measures resemblance without asserting identity</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/operators.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-19 单元测试 same uses exact stable identity rather than fuzzy or case-folded labels 运行场景：same uses exact stable identity rather than fuzzy or case-folded labels 该用例全部断言通过 pass v03/operators.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-19</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>same uses exact stable identity rather than fuzzy or case-folded labels</strong><pre>运行场景：same uses exact stable identity rather than fuzzy or case-folded labels</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/operators.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-20 单元测试 custom identity keys must exist on both objects before same or replace can match 运行场景：custom identity keys must exist on both objects before same or replace can match 该用例全部断言通过 pass v03/operators.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-20</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>custom identity keys must exist on both objects before same or replace can match</strong><pre>运行场景：custom identity keys must exist on both objects before same or replace can match</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/operators.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-21 单元测试 amount reads numeric magnitude, unicode code points, and collection size 运行场景：amount reads numeric magnitude, unicode code points, and collection size 该用例全部断言通过 pass v03/operators.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-21</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>amount reads numeric magnitude, Unicode code points, and collection size</strong><pre>运行场景：amount reads numeric magnitude, Unicode code points, and collection size</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/operators.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-22 单元测试 order compares timestamps and preserves missing time as unknown 运行场景：order compares timestamps and preserves missing time as unknown 该用例全部断言通过 pass v03/operators.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-22</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>order compares timestamps and preserves missing time as unknown</strong><pre>运行场景：order compares timestamps and preserves missing time as unknown</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/operators.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-23 单元测试 together counts all co-occurrence pairs, not adjacency 运行场景：together counts all co-occurrence pairs, not adjacency 该用例全部断言通过 pass v03/operators.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-23</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>together counts all co-occurrence pairs, not adjacency</strong><pre>运行场景：together counts all co-occurrence pairs, not adjacency</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/operators.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-24 单元测试 replace returns a new sequence and substitutes by identity 运行场景：replace returns a new sequence and substitutes by identity 该用例全部断言通过 pass v03/operators.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-24</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>replace returns a new sequence and substitutes by identity</strong><pre>运行场景：replace returns a new sequence and substitutes by identity</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/operators.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-25 单元测试 relate constructs a typed weighted edge without adjudicating it 运行场景：relate constructs a typed weighted edge without adjudicating it 该用例全部断言通过 pass v03/operators.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-25</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>relate constructs a typed weighted edge without adjudicating it</strong><pre>运行场景：relate constructs a typed weighted edge without adjudicating it</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/operators.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-26 单元测试 space computes geometry in a supplied coordinate frame 运行场景：space computes geometry in a supplied coordinate frame 该用例全部断言通过 pass v03/operators.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-26</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>space computes geometry in a supplied coordinate frame</strong><pre>运行场景：space computes geometry in a supplied coordinate frame</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/operators.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-27 单元测试 good reads explicit numeric evidence and does not ship a birth sentiment lexicon 运行场景：good reads explicit numeric evidence and does not ship a birth sentiment lexicon 该用例全部断言通过 pass v03/operators.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-27</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>good reads explicit numeric evidence and does not ship a birth sentiment lexicon</strong><pre>运行场景：good reads explicit numeric evidence and does not ship a birth sentiment lexicon</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/operators.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-28 单元测试 qa:v03 exits nonzero when a discovered unit test fails 运行场景：qa:v03 exits nonzero when a discovered unit test fails 该用例全部断言通过 pass v03/qa-harness.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-28</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>qa:v03 exits nonzero when a discovered unit test fails</strong><pre>运行场景：qa:v03 exits nonzero when a discovered unit test fails</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/qa-harness.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-29 单元测试 cold start keeps attention vocabulary and answer examples empty 运行场景：cold start keeps attention vocabulary and answer examples empty 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-29</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>cold start keeps attention vocabulary and answer examples empty</strong><pre>运行场景：cold start keeps attention vocabulary and answer examples empty</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-30 单元测试 sentence and every non-whitespace utf-8 span survive teacher rejection 运行场景：sentence and every non-whitespace utf-8 span survive teacher rejection 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-30</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>sentence and every non-whitespace UTF-8 span survive teacher rejection</strong><pre>运行场景：sentence and every non-whitespace UTF-8 span survive teacher rejection</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-31 单元测试 teacher receives at most one constrained regeneration for malformed structure 运行场景：teacher receives at most one constrained regeneration for malformed structure 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-31</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>teacher receives at most one constrained regeneration for malformed structure</strong><pre>运行场景：teacher receives at most one constrained regeneration for malformed structure</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-32 单元测试 a second structural failure is rejected without retrying again 运行场景：a second structural failure is rejected without retrying again 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-32</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>a second structural failure is rejected without retrying again</strong><pre>运行场景：a second structural failure is rejected without retrying again</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-33 单元测试 only fixed native operators pass the hard structural gate 运行场景：only fixed native operators pass the hard structural gate 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-33</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>only fixed native operators pass the hard structural gate</strong><pre>运行场景：only fixed native operators pass the hard structural gate</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-34 单元测试 teacher output remains a candidate and cannot approve its own relation 运行场景：teacher output remains a candidate and cannot approve its own relation 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-34</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>teacher output remains a candidate and cannot approve its own relation</strong><pre>运行场景：teacher output remains a candidate and cannot approve its own relation</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-35 单元测试 utf-8 token coverage includes whitespace-separated punctuation and supplementary characters 运行场景：utf-8 token coverage includes whitespace-separated punctuation and supplementary characters 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-35</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>UTF-8 token coverage includes whitespace-separated punctuation and supplementary characters</strong><pre>运行场景：UTF-8 token coverage includes whitespace-separated punctuation and supplementary characters</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-36 单元测试 candidate evidence must point to spans from this exact sentence 运行场景：candidate evidence must point to spans from this exact sentence 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-36</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>candidate evidence must point to spans from this exact sentence</strong><pre>运行场景：candidate evidence must point to spans from this exact sentence</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-37 单元测试 a relation in the wrong scope cannot be learned as a candidate 运行场景：a relation in the wrong scope cannot be learned as a candidate 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-37</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>a relation in the wrong scope cannot be learned as a candidate</strong><pre>运行场景：a relation in the wrong scope cannot be learned as a candidate</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-38 单元测试 proposition polarity, direction, conditions, and validity are preserved 运行场景：proposition polarity, direction, conditions, and validity are preserved 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-38</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>proposition polarity, direction, conditions, and validity are preserved</strong><pre>运行场景：proposition polarity, direction, conditions, and validity are preserved</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-39 单元测试 a valid transitive syllogism is independently replayed from approved edges 运行场景：a valid transitive syllogism is independently replayed from approved edges 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-39</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>a valid transitive syllogism is independently replayed from approved edges</strong><pre>运行场景：a valid transitive syllogism is independently replayed from approved edges</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-40 单元测试 a syllogism cannot join homonymous but distinct middle-term ids 运行场景：a syllogism cannot join homonymous but distinct middle-term ids 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-40</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>a syllogism cannot join homonymous but distinct middle-term IDs</strong><pre>运行场景：a syllogism cannot join homonymous but distinct middle-term IDs</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-41 单元测试 non-relate operator edges cannot be used as transitive syllogism premises 运行场景：non-relate operator edges cannot be used as transitive syllogism premises 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-41</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>non-relate operator edges cannot be used as transitive syllogism premises</strong><pre>运行场景：non-relate operator edges cannot be used as transitive syllogism premises</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-42 单元测试 non-transitive relation types cannot produce a derived conclusion 运行场景：non-transitive relation types cannot produce a derived conclusion 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-42</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>non-transitive relation types cannot produce a derived conclusion</strong><pre>运行场景：non-transitive relation types cannot produce a derived conclusion</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-43 单元测试 different scope or disjoint valid time prevents syllogism composition 运行场景：different scope or disjoint valid time prevents syllogism composition 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-43</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>different scope or disjoint valid time prevents syllogism composition</strong><pre>运行场景：different scope or disjoint valid time prevents syllogism composition</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-44 单元测试 an unresolved teacher syllogism cannot produce a relation candidate 运行场景：an unresolved teacher syllogism cannot produce a relation candidate 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-44</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>an unresolved teacher syllogism cannot produce a relation candidate</strong><pre>运行场景：an unresolved teacher syllogism cannot produce a relation candidate</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-45 单元测试 a verified syllogism cannot approve a different relation claim 运行场景：a verified syllogism cannot approve a different relation claim 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-45</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>a verified syllogism cannot approve a different relation claim</strong><pre>运行场景：a verified syllogism cannot approve a different relation claim</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-46 单元测试 a positive syllogism cannot support a negative relation claim 运行场景：a positive syllogism cannot support a negative relation claim 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-46</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>a positive syllogism cannot support a negative relation claim</strong><pre>运行场景：a positive syllogism cannot support a negative relation claim</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-47 单元测试 a syllogism cannot support a claim outside its valid interval 运行场景：a syllogism cannot support a claim outside its valid interval 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-47</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>a syllogism cannot support a claim outside its valid interval</strong><pre>运行场景：a syllogism cannot support a claim outside its valid interval</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-48 单元测试 a syllogism cannot support a claim with unsupported conditions 运行场景：a syllogism cannot support a claim with unsupported conditions 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-48</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>a syllogism cannot support a claim with unsupported conditions</strong><pre>运行场景：a syllogism cannot support a claim with unsupported conditions</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-49 单元测试 a derived relation preserves the proof chain alongside word-to-word memory 运行场景：a derived relation preserves the proof chain alongside word-to-word memory 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-49</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>a derived relation preserves the proof chain alongside word-to-word memory</strong><pre>运行场景：a derived relation preserves the proof chain alongside word-to-word memory</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-50 单元测试 unanchored concepts defer and each teacher continuation contributes exactly one hop 运行场景：unanchored concepts defer and each teacher continuation contributes exactly one hop 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-50</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>unanchored concepts defer and each teacher continuation contributes exactly one hop</strong><pre>运行场景：unanchored concepts defer and each teacher continuation contributes exactly one hop</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-51 单元测试 defer never moves its updated timestamp backwards 运行场景：defer never moves its updated timestamp backwards 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-51</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>defer never moves its updated timestamp backwards</strong><pre>运行场景：defer never moves its updated timestamp backwards</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-52 单元测试 deferred continuation rejects multiple relation hops without retaining orphan candidates 运行场景：deferred continuation rejects multiple relation hops without retaining orphan candidates 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-52</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>deferred continuation rejects multiple relation hops without retaining orphan candidates</strong><pre>运行场景：deferred continuation rejects multiple relation hops without retaining orphan candidates</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-53 单元测试 defer stops only when the frontier reaches an existing approved same-scope graph node 运行场景：defer stops only when the frontier reaches an existing approved same-scope graph node 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-53</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>defer stops only when the frontier reaches an existing approved same-scope graph node</strong><pre>运行场景：defer stops only when the frontier reaches an existing approved same-scope graph node</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-54 单元测试 defer detects cycles and never turns a repeated frontier into progress 运行场景：defer detects cycles and never turns a repeated frontier into progress 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-54</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>defer detects cycles and never turns a repeated frontier into progress</strong><pre>运行场景：defer detects cycles and never turns a repeated frontier into progress</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-55 单元测试 defer enforces the 16-hop engineering limit 运行场景：defer enforces the 16-hop engineering limit 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-55</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>defer enforces the 16-hop engineering limit</strong><pre>运行场景：defer enforces the 16-hop engineering limit</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-56 单元测试 independent approval adds only source-input terms, never bridge terms or answer examples 运行场景：independent approval adds only source-input terms, never bridge terms or answer examples 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-56</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>independent approval adds only source-input terms, never bridge terms or answer examples</strong><pre>运行场景：independent approval adds only source-input terms, never bridge terms or answer examples</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-57 单元测试 deferred path approval adds only endpoint input terms after every edge is approved 运行场景：deferred path approval adds only endpoint input terms after every edge is approved 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-57</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>deferred path approval adds only endpoint input terms after every edge is approved</strong><pre>运行场景：deferred path approval adds only endpoint input terms after every edge is approved</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-58 单元测试 approval requires a trusted one-time verifier bound to the candidate receipt 运行场景：approval requires a trusted one-time verifier bound to the candidate receipt 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-58</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>approval requires a trusted one-time verifier bound to the candidate receipt</strong><pre>运行场景：approval requires a trusted one-time verifier bound to the candidate receipt</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-59 单元测试 an existing edge is rejected before consuming an approval receipt 运行场景：an existing edge is rejected before consuming an approval receipt 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-59</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>an existing edge is rejected before consuming an approval receipt</strong><pre>运行场景：an existing edge is rejected before consuming an approval receipt</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-60 单元测试 approval stores the exact immutable review receipt that the host verified 运行场景：approval stores the exact immutable review receipt that the host verified 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-60</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>approval stores the exact immutable review receipt that the host verified</strong><pre>运行场景：approval stores the exact immutable review receipt that the host verified</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-61 单元测试 an approval receipt cannot be replayed for another candidate 运行场景：an approval receipt cannot be replayed for another candidate 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-61</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>an approval receipt cannot be replayed for another candidate</strong><pre>运行场景：an approval receipt cannot be replayed for another candidate</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-62 单元测试 teacher cannot approve a candidate with its own source identity 运行场景：teacher cannot approve a candidate with its own source identity 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-62</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>teacher cannot approve a candidate with its own source identity</strong><pre>运行场景：teacher cannot approve a candidate with its own source identity</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-63 单元测试 approval is scope-bound, evidence-preserving, and idempotently blocked on duplicates 运行场景：approval is scope-bound, evidence-preserving, and idempotently blocked on duplicates 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-63</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>approval is scope-bound, evidence-preserving, and idempotently blocked on duplicates</strong><pre>运行场景：approval is scope-bound, evidence-preserving, and idempotently blocked on duplicates</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-64 单元测试 expired relation candidates cannot be approved 运行场景：expired relation candidates cannot be approved 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-64</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>expired relation candidates cannot be approved</strong><pre>运行场景：expired relation candidates cannot be approved</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-65 单元测试 relation approval cannot predate the source sentence 运行场景：relation approval cannot predate the source sentence 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-65</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>relation approval cannot predate the source sentence</strong><pre>运行场景：relation approval cannot predate the source sentence</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-66 单元测试 expired approved edges are not graph anchors for later sentences 运行场景：expired approved edges are not graph anchors for later sentences 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-66</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>expired approved edges are not graph anchors for later sentences</strong><pre>运行场景：expired approved edges are not graph anchors for later sentences</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-67 单元测试 native operator candidates stay separate from the answer corpus 运行场景：native operator candidates stay separate from the answer corpus 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-67</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>native operator candidates stay separate from the answer corpus</strong><pre>运行场景：native operator candidates stay separate from the answer corpus</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-68 单元测试 all eight native operators produce typed word-to-word candidates and approved edges 运行场景：all eight native operators produce typed word-to-word candidates and approved edges 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-68</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>all eight native operators produce typed word-to-word candidates and approved edges</strong><pre>运行场景：all eight native operators produce typed word-to-word candidates and approved edges</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-69 单元测试 answer examples enter the corpus only through explicit independent approval 运行场景：answer examples enter the corpus only through explicit independent approval 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-69</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>answer examples enter the corpus only through explicit independent approval</strong><pre>运行场景：answer examples enter the corpus only through explicit independent approval</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-70 单元测试 import cross-validates candidate sentence and deferred path references 运行场景：import cross-validates candidate sentence and deferred path references 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-70</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>import cross-validates candidate sentence and deferred path references</strong><pre>运行场景：import cross-validates candidate sentence and deferred path references</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-71 单元测试 transitive registry import requires host verification and rejects altered state copies 运行场景：transitive registry import requires host verification and rejects altered state copies 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-71</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>transitive registry import requires host verification and rejects altered state copies</strong><pre>运行场景：transitive registry import requires host verification and rejects altered state copies</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-72 单元测试 import refuses injected approved answer examples without a trusted verifier 运行场景：import refuses injected approved answer examples without a trusted verifier 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-72</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>import refuses injected approved answer examples without a trusted verifier</strong><pre>运行场景：import refuses injected approved answer examples without a trusted verifier</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-73 单元测试 unverified state snapshots and injected relation candidates cannot be used for cognition or approval 运行场景：unverified state snapshots and injected relation candidates cannot be used for cognition or approval 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-73</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>unverified state snapshots and injected relation candidates cannot be used for cognition or approval</strong><pre>运行场景：unverified state snapshots and injected relation candidates cannot be used for cognition or approval</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-74 单元测试 import refuses approved edges unless the trusted host verifier accepts them 运行场景：import refuses approved edges unless the trusted host verifier accepts them 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-74</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>import refuses approved edges unless the trusted host verifier accepts them</strong><pre>运行场景：import refuses approved edges unless the trusted host verifier accepts them</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-75 单元测试 state survives json export/import and a separate node process 运行场景：state survives json export/import and a separate node process 该用例全部断言通过 pass v03/teaching.test.mjs · node --test --test-reporter=spec">
+    <td data-label="ID / 层"><code>UT-75</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>state survives JSON export/import and a separate Node process</strong><pre>运行场景：state survives JSON export/import and a separate Node process</pre></td>
+    <td data-label="预期"><pre>该用例全部断言通过</pre></td>
+    <td data-label="实际（本次运行）"><pre>PASS</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">v03/teaching.test.mjs · node --test --test-reporter=spec</td>
+  </tr>
+<tr data-search="ut-summary 单元测试 v03 全部单元测试汇总 测试文件：v03/feelings.test.mjs, v03/operators.test.mjs, v03/qa-harness.test.mjs, v03/teaching.test.mjs 退出码=0 且 fail=0 {
+  &quot;tests&quot;: 75,
+  &quot;pass&quot;: 75,
+  &quot;fail&quot;: 0,
+  &quot;skipped&quot;: 0,
+  &quot;exit_code&quot;: 0
+} node --test --test-concurrency=1 --test-reporter=spec v03/feelings.test.mjs v03/operators.test.mjs v03/qa-harness.test.mjs v03/teaching.test.mjs">
+    <td data-label="ID / 层"><code>UT-SUMMARY</code><small>单元测试</small></td>
+    <td data-label="题目与输入"><strong>v03 全部单元测试汇总</strong><pre>测试文件：v03/feelings.test.mjs, v03/operators.test.mjs, v03/qa-harness.test.mjs, v03/teaching.test.mjs</pre></td>
+    <td data-label="预期"><pre>退出码=0 且 fail=0</pre></td>
+    <td data-label="实际（本次运行）"><pre>{
+  &quot;tests&quot;: 75,
+  &quot;pass&quot;: 75,
+  &quot;fail&quot;: 0,
+  &quot;skipped&quot;: 0,
+  &quot;exit_code&quot;: 0
+}</pre></td>
+    <td data-label="判定"><span class="status ok">通过</span></td>
+    <td data-label="证据" class="evidence">node --test --test-concurrency=1 --test-reporter=spec v03/feelings.test.mjs v03/operators.test.mjs v03/qa-harness.test.mjs v03/teaching.test.mjs</td>
+  </tr></tbody></table></div>
+<div class="footer">场景数 20 · 单元测试 75 · 失败 0。报告由 v03/qa.mjs 在运行中调用模块生成，实际值不是手填结果。</div>
+</main><script>const f=document.getElementById('filter');f.addEventListener('input',()=>{const q=f.value.toLowerCase();for(const r of document.querySelectorAll('tbody tr'))r.classList.toggle('hidden',!r.dataset.search.includes(q));});</script></body></html>

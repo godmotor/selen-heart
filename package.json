@@ -7,6 +7,9 @@
     "node": ">=26"
   },
   "scripts": {
-    "test": "node --test --test-concurrency=1 --test-reporter=spec \"v02/*.test.mjs\""
+    "test": "node --test --test-concurrency=1 --test-reporter=spec \"v02/*.test.mjs\"",
+    "test:v03": "node --test --test-concurrency=1 --test-reporter=spec \"v03/*.test.mjs\"",
+    "qa:v03": "node v03/qa.mjs",
+    "test:all": "node --test --test-concurrency=1 --test-reporter=spec \"v02/*.test.mjs\" \"v03/*.test.mjs\""
   }
 }
